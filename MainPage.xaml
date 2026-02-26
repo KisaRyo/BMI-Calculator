@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BMI_Calculator.MainPage"
+             BackgroundColor="#121212">
+
+    <VerticalStackLayout Spacing="30" Padding="40" VerticalOptions="Center">
+        
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+            <RadioButton x:Name="MetricRad" Content="METRIC" IsChecked="True" TextColor="#BB86FC" />
+            <RadioButton x:Name="ImperialRad" Content="IMPERIAL" TextColor="#BB86FC" />
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout Spacing="5" HorizontalOptions="Start">
+            <Label Text="BMI" FontSize="48" FontAttributes="Bold" TextColor="#BB86FC" />
+            <Label Text="INDEX CALCULATOR" CharacterSpacing="3" FontSize="12" TextColor="#757575" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="25">
+            <VerticalStackLayout Spacing="5">
+                <Label x:Name="WeightLabel" Text="WEIGHT (KG)" FontSize="11" TextColor="#BB86FC" Margin="5,0"/>
+                <Entry x:Name="WeightEntry" Placeholder="00" Keyboard="Numeric" 
+                       TextColor="White" FontSize="24" BackgroundColor="Transparent" />
+                <BoxView HeightRequest="1" Color="#333333" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label x:Name="HeightLabel" Text="HEIGHT (M)" FontSize="11" TextColor="#BB86FC" Margin="5,0"/>
+                <Entry x:Name="HeightEntry" Placeholder="0.00" Keyboard="Numeric" 
+                       TextColor="White" FontSize="24" BackgroundColor="Transparent" />
+                <BoxView HeightRequest="1" Color="#333333" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <Button Text="CALCULATE" 
+                Clicked="OnCalculateClicked" 
+                BackgroundColor="#BB86FC" 
+                TextColor="#121212"
+                CornerRadius="0"
+                FontAttributes="Bold"
+                HeightRequest="60" />
+
+        <VerticalStackLayout x:Name="ResultArea" Opacity="0" HorizontalOptions="Center">
+            <Label x:Name="ResultLabel" Text="24.5" FontSize="80" TextColor="White" HorizontalOptions="Center" />
+            <Label x:Name="CategoryLabel" Text="NORMAL" CharacterSpacing="5" FontSize="14" HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>
